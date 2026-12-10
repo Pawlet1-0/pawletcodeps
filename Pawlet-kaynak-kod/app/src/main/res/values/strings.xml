@@ -1,0 +1,5 @@
+<resources>
+  <string name="app_name">Pawlet</string>
+  <string name="acc_desc">Pawlet, seçtiğin evcil hayvanı ekranın üstünde (kameranın yanında) göstermek ve isteğe bağlı olarak Instagram/TikTok için koyduğun süre sınırını uygulamak amacıyla bu hizmeti kullanır. Hangi uygulamanın açık olduğunu ve Reels/video kaydırmalarını algılar; süre dolunca seni ana ekrana döndürür. Ekran içeriğin, yazdıkların ve kişisel verilerin okunmaz, kaydedilmez ve cihaz dışına gönderilmez.</string>
+  <string name="widget_desc">Hayvanının durumu ve ihtiyaçları</string>
+</resources>

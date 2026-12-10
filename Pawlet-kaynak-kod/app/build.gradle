@@ -1,0 +1,51 @@
+plugins { id 'com.android.application' }
+
+// İmza bilgileri keystore.properties dosyasından okunur (Git'e koyma!)
+def ksFile = rootProject.file('keystore.properties')
+def ks = new Properties()
+if (ksFile.exists()) ks.load(new FileInputStream(ksFile))
+
+android {
+    namespace 'com.pawlet.islandpet'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'com.pawlet.islandpet'
+        minSdk 26
+        targetSdk 35
+        versionCode 6
+        versionName '1.1.1'
+        // AdMob: yayından önce kendi kimliklerinle değiştir (store/YAYIN_REHBERI.md)
+        manifestPlaceholders = [admobAppId: 'ca-app-pub-3940256099942544~3347511713']
+        buildConfigField 'String', 'AD_BANNER', '"ca-app-pub-3940256099942544/9214589741"'
+        buildConfigField 'String', 'AD_INTER', '"ca-app-pub-3940256099942544/1033173712"'
+        buildConfigField 'String', 'AD_REWARD', '"ca-app-pub-3940256099942544/5224354917"'
+        buildConfigField 'String', 'PREMIUM_ID', '"pawlet_premium"'
+        buildConfigField 'String', 'PRIVACY_URL', '"https://example.com/pawlet-gizlilik"'
+    }
+    signingConfigs {
+        release {
+            if (ks['storeFile']) {
+                storeFile rootProject.file(ks['storeFile'])
+                storePassword ks['storePassword']
+                keyAlias ks['keyAlias']
+                keyPassword ks['keyPassword']
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            signingConfig signingConfigs.release
+        }
+    }
+    buildFeatures { buildConfig true }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+
+dependencies {
+    implementation 'com.google.android.gms:play-services-ads:23.6.0'
+    implementation 'com.google.android.ump:user-messaging-platform:3.1.0'
+    implementation 'com.android.billingclient:billing:7.1.1'
+}
